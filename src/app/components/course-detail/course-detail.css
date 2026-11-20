@@ -1,0 +1,11 @@
+.course-detail {
+  direction: rtl;
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.course-detail a {
+  color: #0984e3;
+  font-weight: bold;
+}

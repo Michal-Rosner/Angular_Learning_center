@@ -1,0 +1,22 @@
+.courses-list {
+  direction: rtl;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.course-item {
+  border: 1px solid #dfe6e9;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  padding: 1rem;
+}
+
+.course-item h2 {
+  margin-top: 0;
+}
+
+.course-item a {
+  color: #0984e3;
+  font-weight: bold;
+}

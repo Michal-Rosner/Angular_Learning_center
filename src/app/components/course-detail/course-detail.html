@@ -1,0 +1,11 @@
+<section class="course-detail">
+  @if (course) {
+    <h1>{{ course.name }}</h1>
+    <p>מרצה: {{ course.instructor }}</p>
+    <p>מספר מפגשים: {{ course.sessionsCount }}</p>
+  } @else {
+    <h1>הקורס לא נמצא</h1>
+  }
+
+  <a routerLink="/courses">חזרה לרשימת הקורסים</a>
+</section>

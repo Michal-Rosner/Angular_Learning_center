@@ -1,0 +1,12 @@
+<section class="courses-list">
+  <h1>רשימת הקורסים</h1>
+
+  @for (course of courses; track course.id) {
+    <article class="course-item">
+      <h2>{{ course.name }}</h2>
+      <p>מרצה: {{ course.instructor }}</p>
+      <p>מספר מפגשים: {{ course.sessionsCount }}</p>
+      <a [routerLink]="['/courses', course.id]">פרטי הקורס</a>
+    </article>
+  }
+</section>
