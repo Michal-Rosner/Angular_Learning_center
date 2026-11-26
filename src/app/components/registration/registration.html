@@ -1,0 +1,192 @@
+<h2>טופס הרשמה והזמנה</h2>
+
+<form #regForm="ngForm" (ngSubmit)="onSubmit(regForm)">
+
+  <!-- 1. שם מלא: חובה ולפחות 2 תווים -->
+  <div>
+    <label for="fullName">שם מלא:</label>
+    <input
+      id="fullName"
+      type="text"
+      name="fullName"
+      [(ngModel)]="registrationData.fullName"
+      #fullName="ngModel"
+      required
+      minlength="2"
+    />
+    @if (fullName.invalid && (fullName.touched || regForm.submitted)) {
+      <div>
+        @if (fullName.errors?.['required']) {
+          <small style="color: crimson;">יש להזין שם מלא (שדה חובה).</small>
+        }
+        @if (fullName.errors?.['minlength']) {
+          <small style="color: crimson;">השם המלא חייב להכיל לפחות 2 תווים.</small>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- 2. טלפון: חובה ובמבנה מתאים -->
+  <div>
+    <label for="phone">מספר טלפון:</label>
+    <input
+      id="phone"
+      type="tel"
+      name="phone"
+      [(ngModel)]="registrationData.phone"
+      #phone="ngModel"
+      required
+      pattern="^0\d{1,2}-?\d{7}$"
+    />
+    @if (phone.invalid && (phone.touched || regForm.submitted)) {
+      <div>
+        @if (phone.errors?.['required']) {
+          <small style="color: crimson;">יש להזין מספר טלפון (שדה חובה).</small>
+        }
+        @if (phone.errors?.['pattern']) {
+          <small style="color: crimson;">מספר הטלפון אינו במבנה תקין.</small>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- 3. דוא"ל: חובה ותקין -->
+  <div>
+    <label for="email">דוא"ל:</label>
+    <input
+      id="email"
+      type="email"
+      name="email"
+      [(ngModel)]="registrationData.email"
+      #email="ngModel"
+      required
+      email
+    />
+    @if (email.invalid && (email.touched || regForm.submitted)) {
+      <div>
+        @if (email.errors?.['required']) {
+          <small style="color: crimson;">יש להזין כתובת דוא"ל (שדה חובה).</small>
+        }
+        @if (email.errors?.['email']) {
+          <small style="color: crimson;">כתובת הדוא"ל אינה תקינה.</small>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- 4. ספר: חובה לבחור ערך שאינו ריק -->
+  <div>
+    <label for="book">ספר:</label>
+    <select
+      id="book"
+      name="book"
+      [(ngModel)]="registrationData.book"
+      #book="ngModel"
+      required
+    >
+      <option value="">-- בחרי ספר --</option>
+      @for (bookItem of books; track bookItem) {
+        <option [value]="bookItem">{{ bookItem }}</option>
+      }
+    </select>
+    @if (book.invalid && (book.touched || regForm.submitted)) {
+      <div>
+        <small style="color: crimson;">יש לבחור ספר מתוך הרשימה.</small>
+      </div>
+    }
+  </div>
+
+  <!-- 5. מועד איסוף: חובה -->
+  <div>
+    <label for="pickupDate">מועד איסוף:</label>
+    <input
+      id="pickupDate"
+      type="date"
+      name="pickupDate"
+      [(ngModel)]="registrationData.pickupDate"
+      #pickupDate="ngModel"
+      required
+    />
+    @if (pickupDate.invalid && (pickupDate.touched || regForm.submitted)) {
+      <div>
+        <small style="color: crimson;">יש לבחור מועד איסוף (שדה חובה).</small>
+      </div>
+    }
+  </div>
+
+  <!-- 6. הערה: עד 120 תווים -->
+  <div>
+    <label for="notes">הערה:</label>
+    <textarea
+      id="notes"
+      name="notes"
+      rows="3"
+      [(ngModel)]="registrationData.notes"
+      #notes="ngModel"
+      maxlength="120"
+    ></textarea>
+    <div>
+      <small>{{ registrationData.notes.length }} / 120 תווים</small>
+    </div>
+    @if (notes.invalid && (notes.touched || regForm.submitted)) {
+      <div>
+        <small style="color: crimson;">ההערה יכולה להכיל עד 120 תווים בלבד.</small>
+      </div>
+    }
+  </div>
+
+  <!-- 7. אישור כללים: חובה -->
+  <div>
+    <label>
+      <input
+        type="checkbox"
+        name="agreeTerms"
+        [(ngModel)]="registrationData.agreeTerms"
+        #agreeTerms="ngModel"
+        required
+      />
+      אני מאשרת את הכללים
+    </label>
+    @if (agreeTerms.invalid && (agreeTerms.touched || regForm.submitted)) {
+      <div>
+        <small style="color: crimson;">חובה לסמן אישור כללים לפני השליחה.</small>
+      </div>
+    }
+  </div>
+<div style="margin-top: 12px; display: flex; gap: 8px;">
+    <!-- כפתור שליחה -->
+    <button type="submit">שליחה</button>
+    <!-- כפתור איפוס: type="button" כדי לא לשלוח את הטופס -->
+    <button type="button" (click)="resetForm(regForm)">איפוס</button>
+  </div>
+
+</form>
+
+<!-- בעת שליחה תקינה: מציגים הודעת הצלחה וסיכום הזמנה, והשדות נשארים מלאים -->
+@if (isSubmittedSuccess) {
+  <div style="margin-top: 20px; padding: 14px; border: 1px solid green; background-color: #f2fbf4;">
+    <h3 style="color: green; margin-top: 0;">ההזמנה נשלחה בהצלחה!</h3>
+    <h4>סיכום הזמנה:</h4>
+    <p><strong>שם מלא:</strong> {{ registrationData.fullName }}</p>
+    <p><strong>מספר טלפון:</strong> {{ registrationData.phone }}</p>
+    <p><strong>דוא"ל:</strong> {{ registrationData.email }}</p>
+    <p><strong>ספר:</strong> {{ registrationData.book }}</p>
+    <p><strong>מועד איסוף:</strong> {{ registrationData.pickupDate }}</p>
+    <p><strong>הערה:</strong> {{ registrationData.notes || 'אין' }}</p>
+    <p><strong>אישור כללים:</strong> מאושר</p>
+  </div>
+}
+
+@if (showDebug) {
+  <div style="margin-top: 20px; padding: 12px; border: 1px dashed #666;">
+    <h3>Debug:</h3>
+    <p><strong>הטופס תקין (regForm.valid):</strong> {{ regForm.valid }}</p>
+    <p><strong>שם מלא:</strong> {{ registrationData.fullName }}</p>
+    <p><strong>טלפון:</strong> {{ registrationData.phone }}</p>
+    <p><strong>דוא"ל:</strong> {{ registrationData.email }}</p>
+    <p><strong>ספר:</strong> {{ registrationData.book }}</p>
+    <p><strong>מועד איסוף:</strong> {{ registrationData.pickupDate }}</p>
+    <p><strong>הערה:</strong> {{ registrationData.notes }}</p>
+    <p><strong>אישור כללים:</strong> {{ registrationData.agreeTerms }}</p>
+  </div>
+}
